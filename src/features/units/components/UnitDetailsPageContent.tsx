@@ -11,6 +11,7 @@ import memberMetricIcon from "@/assets/icons/dashboard/member-metric.svg";
 import workersMetricIcon from "@/assets/icons/dashboard/workers-metric.svg";
 import { monthlyBarData } from "@/features/dashboard/data/dashboard.mock";
 import ChartPanel from "@/features/dashboard/components/ChartPanel";
+import AnalyticsEmptyState from "@/features/dashboard/components/AnalyticsEmptyState";
 import PeriodFilter from "@/features/dashboard/components/PeriodFilter";
 import type { AnalyticsFilter } from "@/features/dashboard/types/dashboard.types";
 import { useBranchByIdDetails } from "@/features/branches/hooks/useBranchByIdDetails.hook";
@@ -359,7 +360,10 @@ const WorkersAnalytics = ({ branchId }: { branchId: string | undefined }) => {
           <button type="button" onClick={() => refetchUnitAnalytics()} className="font-medium text-crozier-text-accent">Try again</button>
         </div>
       )}
-      {unitAnalytics && (
+      {unitAnalytics && unitAnalytics.data.total_units === 0 && unitAnalytics.data.total_workers === 0 && (
+        <div className="col-span-full"><AnalyticsEmptyState /></div>
+      )}
+      {unitAnalytics && (unitAnalytics.data.total_units !== 0 || unitAnalytics.data.total_workers !== 0) && (
         <>
           <article className="h-[120px] rounded-[20px] bg-crozier-surface-primary p-4">
             <div className="flex items-center gap-2 text-sm"><span className="grid size-7 place-items-center rounded-lg bg-crozier-surface-primary-tint"><Icon type={CROZIERICONS.Hierarchy} size={12} /></span>Units</div>
@@ -387,7 +391,7 @@ const WorkersAnalytics = ({ branchId }: { branchId: string | undefined }) => {
       </div>
     )}
     {unitWorkerAnalytics && unitWorkerAnalytics.data.length === 0 && (
-      <div className="mt-4 flex h-[104px] items-center justify-center rounded-[20px] bg-crozier-surface-primary text-sm text-crozier-text-body-light">No units found.</div>
+      <div className="mt-4"><AnalyticsEmptyState /></div>
     )}
     {unitWorkerAnalytics && unitWorkerAnalytics.data.length > 0 && (
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

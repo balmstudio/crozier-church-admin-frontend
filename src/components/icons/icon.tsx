@@ -7,6 +7,7 @@ import HierarchyIcon from "./svg/HierarchyIcon";
 import SystemDefaultIcon from "./svg/SystemDefaultIcon";
 import CustomRoleIcon from "./svg/CustomRoleIcon";
 import { CROZIERICONS, type IconProps } from "./@type";
+import BellIcon from "./svg/bell-icon";
 
 interface AppIconProps extends IconProps {
   type: CROZIERICONS;
@@ -14,6 +15,7 @@ interface AppIconProps extends IconProps {
 
 const icons = {
   [CROZIERICONS.Dashboard]: DashboardIcon,
+  [CROZIERICONS.Bell]: BellIcon,
   [CROZIERICONS.AppGrid]: AppGridIcon,
   [CROZIERICONS.AdminUsers]: AdminUsersIcon,
   [CROZIERICONS.Settings]: SettingsIcon,

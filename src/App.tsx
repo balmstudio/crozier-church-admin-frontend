@@ -10,6 +10,8 @@ import DashboardLayout from "./layout/DashboardLayout";
 import { breadcrumbHandles } from "./routing/breadcrumbs";
 import ProtectedRoute from "./protected/ProtectedRoute";
 import { Toaster } from "sonner";
+import PageLoader from "./components/PageLoader";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
 const Units = lazy(() => import("./pages/Units/Units"));
@@ -121,8 +123,12 @@ function App() {
 
   return (
     <>
-      <Toaster position="top-right" richColors closeButton />
-      <RouterProvider router={router} />
+      <ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <Toaster position="top-right" richColors closeButton />
+          <RouterProvider router={router} />
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 }
