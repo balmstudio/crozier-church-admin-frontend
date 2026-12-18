@@ -1,9 +1,8 @@
-import { Bell, ChevronsRight } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import { useAuthStore } from "@/store/authStore";
+import { CROZIER_APPS, isCurrentApp } from "@/constants/apps";
 import { CROZIERICONS, Icon } from "@/components/icons";
-import membersLogo from "@/assets/icons/units/members-logo.png";
-import branchAdminLogo from "@/assets/icons/units/branch-admin-logo.png";
-import churchAdminLogo from "@/assets/dashboard/church-admin.png";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,77 +12,31 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import type { NavbarProps } from "./Navbar.types";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import NotificationsPanelContent from "@/components/common/NotificationPanel";
 
-const AppLogo = ({ app }: { app: "members" | "branch" | "church" }) => {
-  if (app === "church") {
-    return <img src={churchAdminLogo} alt="" className="h-8 w-9 object-contain" />;
-  }
+const tenantInitials = (name: string) =>
+  name.split(" ").filter(Boolean).slice(0, 2).map((word) => word[0]?.toUpperCase()).join("");
 
-  const isMembers = app === "members";
+const Navbar = ({ breadcrumbs, className }: NavbarProps) => {
+  const tenant = useAuthStore((state) => state.tenant);
+  const tenantName = tenant?.name ?? "Nil";
+
   return (
-    <span className="relative block h-8 w-10" aria-hidden="true">
-      <span
-        className={cn(
-          "absolute top-0 left-0 h-8 w-9 rounded-tl-[9px] rounded-tr-[9px] border-t-4 border-l-4",
-          isMembers ? "border-[#008744]" : "border-[#2F7DD4]",
-        )}
-      />
-      <img
-        src={isMembers ? membersLogo : branchAdminLogo}
-        alt=""
-        className={cn(
-          "absolute object-contain",
-          isMembers ? "top-1.75 left-2.25 h-6.75 w-7.75" : "top-1.75 left-3 size-6.75",
-        )}
-      />
-    </span>
-  );
-};
-
-const Navbar = ({
-  breadcrumbs,
-  brand,
-  hasUnreadNotifications = false,
-  className,
-  onNotificationsClick,
-}: NavbarProps) => {
-  return (
-    <header
-      className={cn(
-        "flex h-18.5 shrink-0 items-center justify-between",
-        "bg-crozier-surface-primary px-7",
-        className,
-      )}
-    >
+    <header className={cn("flex h-18.5 shrink-0 items-center justify-between bg-crozier-surface-primary px-7", className)}>
       <nav aria-label="Breadcrumb">
         <ol className="flex items-center gap-4">
           {breadcrumbs.map((breadcrumb, index) => {
             const isCurrent = index === breadcrumbs.length - 1;
-
             return (
-              <li key={`${breadcrumb.label}-${index}`} className="flex items-center gap-4 text-sm">
-                {index > 0 && (
-                  <ChevronsRight
-                    aria-hidden="true"
-                    className="text-crozier-border-primary-dark"
-                    size={20}
-                    strokeWidth={1.8}
-                  />
-                )}
-
+              <li key={`${breadcrumb.label}-${index}`} className="flex items-center gap-4">
+                {index > 0 && <ChevronsRight aria-hidden="true" className="text-crozier-border-primary-dark" size={20} strokeWidth={1.8} />}
                 {breadcrumb.path && !isCurrent ? (
-                  <NavLink
-                    className="text-sm font-medium text-crozier-text-body
-                      no-underline hover:text-crozier-text-heading"
-                    to={breadcrumb.path}
-                  >
+                  <NavLink to={breadcrumb.path} className="text-sm font-medium text-crozier-text-body no-underline hover:text-crozier-text-heading">
                     {breadcrumb.label}
                   </NavLink>
                 ) : (
-                  <span
-                    className="text-sm font-medium text-crozier-text-body-light"
-                    aria-current={isCurrent ? "page" : undefined}
-                  >
+                  <span className="text-sm font-medium text-crozier-text-body-light" aria-current={isCurrent ? "page" : undefined}>
                     {breadcrumb.label}
                   </span>
                 )}
@@ -92,71 +45,38 @@ const Navbar = ({
           })}
         </ol>
       </nav>
-
       <div className="flex items-center gap-5">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative size-10 rounded-full text-crozier-text-body-light
-          hover:bg-crozier-surface-disabled-lighter hover:text-crozier-text-heading"
-          aria-label="View notifications"
-          onClick={onNotificationsClick}
-        >
-          <Bell className="size-6 fill-current" strokeWidth={1.8} />
-          {hasUnreadNotifications && (
-            <span
-              className="absolute top-1.5 right-1.5 size-2.5 rounded-full
-              border-2 border-neutral-white bg-crozier-text-accent"
-              aria-hidden="true"
-            />
-          )}
-        </Button>
+        <NotificationsPanelContent />
         <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-9 rounded-full text-crozier-text-body hover:bg-crozier-surface-disabled-lighter"
-                aria-label="Open applications"
-              />
-            }
-          >
-            <Icon type={CROZIERICONS.AppGrid} size={16} />
+          <DropdownMenuTrigger render={
+            <Button variant="ghost" size="icon" className="size-8 min-w-8 rounded-lg bg-transparent p-2 hover:bg-crozier-surface-disabled-lighter" aria-label="Open applications" />
+          }>
+            <Icon type={CROZIERICONS.AppGrid} className="size-4" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            alignOffset={-163}
-            sideOffset={29}
-            className="grid h-32 w-100.5 grid-cols-[repeat(3,128px)] content-center
-            relative -top-px left-10 justify-start gap-0 overflow-hidden rounded-2xl border-2 border-[#EAF0F7]
-            bg-crozier-surface-primary p-0 pl-1.25 shadow-none ring-0"
-            aria-label="Applications"
-          >
-            <DropdownMenuItem className="mx-auto flex h-28 w-28 cursor-pointer flex-col items-center
-            justify-start gap-2 rounded-xl pt-5 text-center hover:bg-crozier-surface-disabled-lighter
-            focus:bg-crozier-surface-disabled-lighter">
-              <AppLogo app="members" />
-              <span className="text-[13px] leading-4 text-crozier-text-heading">Members<br />Mgmt.</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="mx-auto flex h-28 w-28 cursor-pointer flex-col items-center
-            justify-start gap-2 rounded-xl pt-5 text-center hover:bg-crozier-surface-disabled-lighter
-            focus:bg-crozier-surface-disabled-lighter">
-              <AppLogo app="branch" />
-              <span className="text-[13px] leading-4 text-crozier-text-heading">Branch<br />Admin</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="mx-auto flex h-28 w-28 cursor-pointer flex-col items-center
-            justify-start gap-2 rounded-xl pt-5 text-center hover:bg-crozier-surface-disabled-lighter
-            focus:bg-crozier-surface-disabled-lighter">
-              <AppLogo app="church" />
-              <span className="text-[13px] leading-4 text-crozier-text-heading">Church<br />Admin</span>
-            </DropdownMenuItem>
+          <DropdownMenuContent align="center" alignOffset={15} sideOffset={26}
+            className="grid w-67 min-w-0 auto-rows-29.25 grid-cols-2 gap-0 overflow-hidden rounded-2xl border-4 border-crozier-surface-primary-tint bg-crozier-surface-primary p-0 shadow-none ring-0">
+            {CROZIER_APPS.map((app) => {
+              const current = isCurrentApp(app);
+              const available = Boolean(app.url && /^https?:\/\//i.test(app.url));
+              return (
+                <DropdownMenuItem key={app.id} disabled={!current && !available} closeOnClick={!current && available}
+                  render={!current && available ? <a href={app.url} target="_blank" rel="noopener noreferrer" /> : undefined}
+                  aria-current={current ? "page" : undefined}
+                  className={cn("m-2 flex flex-col justify-start gap-3.25 rounded-xl pt-4 text-center text-[13px] leading-4 text-crozier-text-heading hover:bg-crozier-surface-disabled-lighter focus:bg-crozier-surface-disabled-lighter", current && "bg-crozier-surface-primary-tint")}>
+                  <img src={app.logo} alt="" className="h-7 w-8 object-contain" />
+                  <span className="max-w-20">{app.label}</span>
+                </DropdownMenuItem>
+              );
+            })}
           </DropdownMenuContent>
         </DropdownMenu>
-        {brand && <div className="ml-3 flex items-center gap-3">
-          <img src={brand.logo} alt="" className="size-6 rounded-full object-cover" />
-          <span className="text-[22px] font-bold tracking-[-0.01em] text-crozier-text-heading">{brand.name}</span>
-        </div>}
+        <div className="flex items-center gap-2 rounded-full">
+          <Avatar className="size-7">
+            <AvatarImage src={tenant?.logo ?? undefined} alt={tenantName} />
+            <AvatarFallback className="bg-crozier-surface-primary-tint text-xs font-semibold text-crozier-text-info">{tenantInitials(tenantName)}</AvatarFallback>
+          </Avatar>
+          <span className="hidden max-w-[min(20rem,30vw)] truncate font-metropolis text-xl font-semibold text-crozier-text-heading lg:inline">{tenantName}</span>
+        </div>
       </div>
     </header>
   );

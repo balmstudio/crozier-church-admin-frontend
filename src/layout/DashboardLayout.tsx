@@ -3,7 +3,7 @@ import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import { sidebarItems } from "../constants/sidebar";
 import branchLogo from "@/assets/dashboard/branch-logo.png";
-import churchAdminLogo from "@/assets/dashboard/church-admin.png";
+import churchAdminLogo from "@/assets/dashboard/church-admin.svg";
 import profileAvatar from "@/assets/dashboard/profile-avatar.png";
 import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 

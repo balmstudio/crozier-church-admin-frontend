@@ -1,12 +1,12 @@
+import { authService } from "@/services/auth.service";
 import { useQuery } from "@tanstack/react-query";
-import { getProfileCurrentUser } from "@/features/profile/api/profile.service";
 
-export const currentUserQueryKey = ["profile", "current-user"] as const;
+export const currentUserQueryKey = ["current-user"] as const;
 
 export const useCurrentUser = () => {
   return useQuery({
     queryKey: currentUserQueryKey,
-    queryFn: getProfileCurrentUser,
+    queryFn: authService.getCurrentUser,
     retry: false,
     refetchOnWindowFocus: false,
   });

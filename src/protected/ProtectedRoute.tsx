@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
-import { useAuthStore } from "@/store/authStore";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useAuthStore } from "@/store/authStore";
 import PageLoader from "@/components/PageLoader";
 
 function ProtectedRoute() {
@@ -10,7 +10,7 @@ function ProtectedRoute() {
   const { data, isError, refetch } = useCurrentUser();
 
   useEffect(() => {
-    if (data) setSession(data.data);
+    if (data) setSession(data.user, data.tenant);
   }, [data, setSession]);
 
   if (isError && !user) {

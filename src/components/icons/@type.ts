@@ -1,3 +1,4 @@
+
 export interface IconProps {
   size?: number;
   width?: number;
@@ -8,6 +9,7 @@ export interface IconProps {
 
 export const CROZIERICONS = {
   Dashboard: "Dashboard",
+  Bell: "Bell",
   AppGrid: "AppGrid",
   AdminUsers: "AdminUsers",
   Settings: "Settings",

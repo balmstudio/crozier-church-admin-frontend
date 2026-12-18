@@ -5,6 +5,6 @@ export const useProfile = () => {
 
   return {
     ...query,
-    data: query.data?.data.user,
+    data: query.data?.user,
   };
 };

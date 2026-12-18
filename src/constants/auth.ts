@@ -13,6 +13,11 @@ export function getAuthAppUrl(): string {
   return url.replace(/\/+$/, "");
 }
 
+
+export function buildAuthUrl(redirectTo: string = window.location.origin): string {
+  return `${getAuthAppUrl()}/?redirect=${encodeURIComponent(redirectTo)}`;
+}
+
 export function buildLoginRedirect(): string {
   return `${getAuthAppUrl()}/?redirect=${encodeURIComponent(window.location.href)}`;
 }

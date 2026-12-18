@@ -43,7 +43,7 @@ const BranchSection = ({
 
   return (
     <section className="mt-[42px]" aria-label={title}>
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-base font-semibold font-metropolis">{title}</h2>
       <div className="mt-[23px] grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {branches.map((branch) => (
           <BranchCard key={branch.id} branch={branch} />
@@ -76,7 +76,7 @@ const UnitsPageContent = () => {
   return (
     <div className="px-5 py-2">
       <div className="flex items-center justify-between gap-5">
-        <h1 className="text-base font-semibold text-crozier-text-body">Manage branches</h1>
+        <h1 className="text-base font-semibold font-metropolis text-crozier-text-body">Manage branches</h1>
         <BranchFormSheet
           mode="create"
           trigger={(
