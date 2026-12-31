@@ -1,4 +1,3 @@
-import { ChevronUp } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { CROZIERICONS, Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -10,18 +9,19 @@ import { useLogout } from "@/hooks/useLogout";
 const Sidebar = ({
   brand,
   items,
-  workspace,
   className = "",
-  onWorkspaceClick,
 }: SidebarProps) => {
   const { mutate: logout, isPending } = useLogout();
   const user = useAuthStore((state) => state.user);
   const { pathname } = useLocation();
   const profileActive = pathname === "/profile" || pathname.startsWith("/profile/");
   const name = user ? `${user.firstName} ${user.lastName}` : "";
+  const initials = user
+    ? `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase()
+    : "";
   return (
     <aside
-      className={`sticky top-0 mb-7.5 flex h-dvh w-65.5 min-w-65.5
+      className={`sticky top-0 flex h-dvh w-65.5 min-w-65.5 mb-7.5 shrink-0
         flex-col overflow-y-auto bg-crozier-surface-primary px-4 pt-4 pb-9 text-crozier-text-body-light
         max-[760px]:w-[min(262px,88vw)] max-[760px]:min-w-[min(262px,88vw)] ${className}`}
       aria-label="Primary navigation"
@@ -36,13 +36,13 @@ const Sidebar = ({
         ) : (
           <span
             className="grid size-8 shrink-0 place-items-center rounded-full
-              bg-crozier-surface-primary text-[10px] font-semibold text-crozier-text-heading"
+              bg-crozier-surface-primary text-[10px] font-bold text-neutral-white"
             aria-hidden="true"
           >
             {getInitials(brand.name)}
           </span>
         )}
-        <span className="text-base font-metropolis font-semibold tracking-[-0.01em] text-crozier-text-heading">{brand.name}</span>
+        <span className="font-metropolis font-semibold tracking-[-0.01em] text-crozier-text-heading">{brand.name}</span>
       </div>
 
       <nav className="mt-7.5 flex flex-col gap-5">
@@ -53,8 +53,8 @@ const Sidebar = ({
             end={end}
             className={({
               isActive,
-            }) => `group flex min-h-11 items-center gap-4 rounded-[9px] px-2.5
-              text-[15px] font-medium no-underline transition-colors
+            }) => `group flex min-h-11 items-center gap-4 rounded-[9px] px-2.5 font-metropolis text-crozier-text-action-button-sec-hover
+              text-sm font-medium no-underline transition-colors
               ${isActive
                 ? "bg-crozier-surface-primary-shade text-crozier-icon-primary [--navigation-icon-accent:var(--crozier-icon-accent)]"
                 : "text-crozier-text-body-light [--navigation-icon-accent:currentColor] hover:bg-crozier-surface-disabled-lighter hover:text-crozier-icon-primary"
@@ -79,7 +79,7 @@ const Sidebar = ({
                 bg-crozier-border-primary text-[15px] font-bold text-crozier-text-body-light"
                 aria-hidden="true"
               >
-                {getInitials(name)}
+                {initials || getInitials(name)}
               </span>
             )}
           </Link>
@@ -102,23 +102,6 @@ const Sidebar = ({
           </Button>
         </div>
 
-        {workspace && <Button
-          variant="ghost"
-          size="lg"
-          className="mt-7.5 grid min-h-17 w-full grid-cols-[36px_minmax(0,1fr)_34px] items-center gap-x-3 rounded-xl
-            border-0 bg-crozier-surface-primary-tint px-2 py-3 text-left text-crozier-text-info hover:bg-crozier-surface-primary-tint
-            hover:text-crozier-text-heading"
-          onClick={onWorkspaceClick}
-        >
-          <span className="grid size-9 place-items-center text-crozier-text-heading">
-            {workspace.icon}
-          </span>
-          <span className="flex min-w-0 flex-col gap-0.5 text-[13px] leading-tight">
-            <strong className="font-medium">{workspace.name}</strong>
-            {workspace.description && <span>{workspace.description}</span>}
-          </span>
-          <ChevronUp className="justify-self-center text-crozier-text-heading" size={18} />
-        </Button>}
       </div>
     </aside>
   );
