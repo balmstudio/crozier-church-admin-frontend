@@ -1,4 +1,4 @@
-import { ChevronsRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { CROZIER_APPS, isCurrentApp } from "@/constants/apps";
@@ -25,18 +25,18 @@ const Navbar = ({ breadcrumbs, className }: NavbarProps) => {
   return (
     <header className={cn("flex h-18.5 shrink-0 items-center justify-between bg-crozier-surface-primary px-7", className)}>
       <nav aria-label="Breadcrumb">
-        <ol className="flex items-center gap-4">
+        <ol className="flex items-center gap-2">
           {breadcrumbs.map((breadcrumb, index) => {
             const isCurrent = index === breadcrumbs.length - 1;
             return (
-              <li key={`${breadcrumb.label}-${index}`} className="flex items-center gap-4">
-                {index > 0 && <ChevronsRight aria-hidden="true" className="text-crozier-border-primary-dark" size={20} strokeWidth={1.8} />}
+              <li key={`${breadcrumb.label}-${index}`} className="flex items-center gap-2">
+                {index > 0 && <ChevronRight aria-hidden="true" className="text-crozier-text-disabled opacity-40" size={16} strokeWidth={1.8} />}
                 {breadcrumb.path && !isCurrent ? (
-                  <NavLink to={breadcrumb.path} className="text-sm font-medium text-crozier-text-body no-underline hover:text-crozier-text-heading">
+                  <NavLink to={breadcrumb.path} className="font-metropolis text-sm font-semibold text-crozier-text-disabled no-underline transition-colors hover:text-crozier-text-body-light">
                     {breadcrumb.label}
                   </NavLink>
                 ) : (
-                  <span className="text-sm font-medium text-crozier-text-body-light" aria-current={isCurrent ? "page" : undefined}>
+                  <span className={cn("font-metropolis text-sm font-semibold", isCurrent ? "text-crozier-text-body" : "text-crozier-text-disabled")} aria-current={isCurrent ? "page" : undefined}>
                     {breadcrumb.label}
                   </span>
                 )}

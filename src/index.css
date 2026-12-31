@@ -1,7 +1,62 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Metropolis";
@@ -112,7 +167,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --font-metropolis: "Metropolis", sans-serif;
-  --font-sans: "Manrope";
+  --font-sans: "Manrope", sans-serif;
   --color-purple-50: #fdfaff;
   --color-purple-100: #f5e7ff;
   --color-purple-200: #ebceff;
@@ -263,18 +318,18 @@
   --neutral-white: #ffffff;
   --neutral-black: #111214;
 
-  /* Crozier Primary */
-  --crozier-primary-50: #fafcff;
-  --crozier-primary-100: #f0f4fa;
-  --crozier-primary-200: #b4d3fa;
-  --crozier-primary-300: #9bc6fa;
-  --crozier-primary-400: #7eb2f2;
-  --crozier-primary-500: #61a2f2;
-  --crozier-primary-600: #337ed9;
-  --crozier-primary-700: #2760a6;
-  --crozier-primary-800: #21518c;
-  --crozier-primary-900: #183b66;
-  --crozier-primary-950: #0c1e33;
+ /* Crozier Primary */
+  --crozier-primary-50: #fafbff;
+  --crozier-primary-100: #f0f3fa;
+  --crozier-primary-200: #b4c8fa;
+  --crozier-primary-300: #9bb6fa;
+  --crozier-primary-400: #7e9ff2;
+  --crozier-primary-500: #618af2;
+  --crozier-primary-600: #3362d9;
+  --crozier-primary-700: #274ba6;
+  --crozier-primary-800: #21408c;
+  --crozier-primary-900: #182e66;
+  --crozier-primary-950: #0c1733;
 
   /* Error / Info / Pending / Success / Link */
   --error-dark: #bc4949;
